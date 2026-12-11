@@ -18,6 +18,7 @@
 - `createClinic({ limit, tokens })` returns an object with the functions below. Both are optional. The normal limit is 20. `tokens` is saved data.
 - `book({ name, phone })` returns `{ ok: true, token: 1 }`
 - `cancel(token)` returns `{ ok: true }`
+- `deleteToken(token)` returns `{ ok: true }`
 - `callNext()` returns `{ ok: true, token: 1 }`
 - `getTokens()` returns a list like `[{ token: 1, name, phone, status: "waiting" }]`
 - Status is "waiting", "called" or "cancelled"
