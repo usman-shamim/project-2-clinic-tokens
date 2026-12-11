@@ -25,6 +25,6 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- should use matt-pocok skills for creation of the spec.md, plan.md and task.md 
+- should read the specs.md, plan.md and tasks.md and update them in their current formate tell if you add anything else as well
+- Should use the agents design skill in cmd for creating web pages
