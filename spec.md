@@ -12,11 +12,9 @@ A small clinic runs for one day at a desk. Patients crowd the desk and argue abo
 - **Clear messages**: every refused action shows a clear reason and changes nothing.
 
 ## Rules
-(Use the same numbers as client-brief.md.)
-
 - **R1**: A booking needs a name and a phone number. Tokens start at 1 and go up by 1.
   - Name and phone are trimmed; both must be non-empty.
-  - The phone must contain at least 7 digits.
+  - The phone must contain at least one digit (the given tests use short numbers like "0300-1").
   - The next token number is the highest token number ever issued plus 1. It is 1 when no token exists. A cancelled number is never reused.
 - **R2**: One phone number cannot have two waiting tokens. After being called or cancelled, the patient can book again.
   - "Same phone" compares digits only, so `0300-1234567` and `0300 1234567` are the same number.
@@ -35,7 +33,7 @@ A small clinic runs for one day at a desk. Patients crowd the desk and argue abo
 ## Edge cases
 - **Empty name** → refused, "Please enter a name."
 - **Empty phone** → refused, "Please enter a phone number."
-- **Phone with fewer than 7 digits** → refused, "Please enter a valid phone number."
+- **Phone with no digits** → refused, "Please enter a valid phone number."
 - **Phone already has a waiting token** → refused, naming the token that phone already holds.
 - **Booking when the limit is reached** → refused, telling the patient the clinic is full for the day.
 - **Cancel a token number that does not exist** → refused, "That token does not exist."

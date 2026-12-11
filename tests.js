@@ -30,3 +30,16 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 
 // MY TESTS (write these after the client change)
 // test("T9 (R8) ...", () => { ... });
+
+test("T9 (R2) The same phone in another format cannot book a second waiting token", () => {
+  const c = clinic(1); refused(c.book({ name: "Same phone", phone: "0300 1" })); equal(c.getTokens().length, 1, "Number of tokens");
+});
+test("T10 (R4) A called token cannot be cancelled", () => {
+  const c = clinic(2); c.callNext(); refused(c.cancel(1)); equal(statusOf(c, 1), "called", "Status");
+});
+test("T11 (R3) Cancelled tokens do not count towards the limit", () => {
+  const c = clinic(3); c.cancel(1); accepted(c.book(p(4))); equal(c.getTokens().length, 4, "Number of tokens"); refused(c.book(p(5)));
+});
+test("T12 (R7) Saved tokens are restored and numbering continues", () => {
+  const c = clinic(2); const d = createClinic({ limit: 3, tokens: c.getTokens() }); equal(d.getTokens().length, 2, "Restored tokens"); equal(d.book(p(3)).token, 3, "Next token");
+});
