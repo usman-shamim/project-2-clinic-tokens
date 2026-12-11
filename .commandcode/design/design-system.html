@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Tokens design system</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { margin: 0; padding: var(--space-4); background: var(--page); color: var(--ink);
+         font: var(--text-base)/var(--leading) var(--font-body); }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: var(--text-h1); line-height: 1.2; margin: 0 0 var(--space-1); }
+  h2 { font-size: var(--text-h2); margin: var(--space-5) 0 var(--space-2); }
+  p.note { color: var(--muted); margin: 0 0 var(--space-4); }
+  .swatches { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .chip { height: 56px; }
+  .meta { padding: var(--space-2); font-size: var(--text-small); }
+  .meta code { display: block; color: var(--muted); }
+  .specimens > * { margin: 0 0 var(--space-2); }
+  .t-h1 { font-size: var(--text-h1); font-weight: 700; }
+  .t-h2 { font-size: var(--text-h2); font-weight: 700; }
+  .t-small { font-size: var(--text-small); color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  button { min-height: var(--target); padding: 0 var(--space-3); font: inherit;
+           color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+           border-radius: var(--radius); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button.danger:hover { color: var(--error-ink); border-color: var(--error-ink); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface);
+          border: 1px solid var(--line); border-radius: var(--radius); }
+  th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+  th { font-size: var(--text-small); color: var(--muted); }
+  tr.called { background: var(--ok-bg); }
+  tr.cancelled td { color: var(--muted); }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .status-ok, .status-error { display: inline-block; padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
+  .status-ok { background: var(--ok-bg); }
+  .status-error { background: var(--error-bg); color: var(--error-ink); }
+  .scale { display: grid; gap: var(--space-2); }
+  .bar { background: var(--line); height: 12px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clinic Tokens design system</h1>
+  <p class="note">Reads the live tokens from <code>tokens.css</code>. Product register: a one-day desk tool.</p>
+
+  <h2>Color</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background: var(--surface)"></div><div class="meta">Surface<code>--surface</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--page)"></div><div class="meta">Page<code>--page</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--ink)"></div><div class="meta">Ink<code>--ink</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--muted)"></div><div class="meta">Muted<code>--muted</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--line)"></div><div class="meta">Line<code>--line</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--accent)"></div><div class="meta">Accent<code>--accent</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--accent-strong)"></div><div class="meta">Accent hover<code>--accent-strong</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--ok-bg)"></div><div class="meta">Called<code>--ok-bg</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--error-bg)"></div><div class="meta">Refusal<code>--error-bg</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--error-ink)"></div><div class="meta">Error ink<code>--error-ink</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--focus)"></div><div class="meta">Focus<code>--focus</code></div></div>
+  </div>
+
+  <h2>Type</h2>
+  <div class="specimens">
+    <p class="t-h1">Page title</p>
+    <p class="t-h2">Section title</p>
+    <p>Body text at the base size.</p>
+    <p class="t-small">Table header and helper text</p>
+  </div>
+
+  <h2>Spacing</h2>
+  <div class="scale">
+    <div class="bar" style="width: var(--space-1)"></div>
+    <div class="bar" style="width: var(--space-2)"></div>
+    <div class="bar" style="width: var(--space-3)"></div>
+    <div class="bar" style="width: var(--space-4)"></div>
+    <div class="bar" style="width: var(--space-5)"></div>
+  </div>
+
+  <h2>Buttons</h2>
+  <div class="buttons">
+    <button class="primary" type="button">Primary</button>
+    <button type="button">Secondary</button>
+    <button class="danger" type="button">Danger on hover</button>
+  </div>
+
+  <h2>Messages</h2>
+  <p class="status-ok">Token 4 booked.</p>
+  <p class="status-error">Only a cancelled token can be deleted.</p>
+
+  <h2>Table</h2>
+  <table>
+    <thead><tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr class="called"><td class="num">1</td><td>Ayesha</td><td>0300-1234567</td><td>called</td><td></td></tr>
+      <tr><td class="num">2</td><td>Bilal</td><td>0300 7654321</td><td>waiting</td><td>Cancel</td></tr>
+      <tr class="cancelled"><td class="num">3</td><td>Chand</td><td>0300-9</td><td>cancelled</td><td>Delete</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

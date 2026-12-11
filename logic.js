@@ -59,11 +59,19 @@ function createClinic(options) {
     return { ok: true, token: next.token };
   }
 
+  function deleteToken(number) {
+    const index = tokens.findIndex(function (t) { return t.token === Number(number); });
+    if (index === -1) return refuse("That token does not exist.");
+    if (tokens[index].status !== "cancelled") return refuse("Only a cancelled token can be deleted.");
+    tokens.splice(index, 1);
+    return { ok: true };
+  }
+
   function getTokens() {
     return tokens.map(function (t) {
       return { token: t.token, name: t.name, phone: t.phone, status: t.status };
     });
   }
 
-  return { book: book, cancel: cancel, callNext: callNext, getTokens: getTokens };
+  return { book: book, cancel: cancel, deleteToken: deleteToken, callNext: callNext, getTokens: getTokens };
 }

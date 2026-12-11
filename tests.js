@@ -43,3 +43,19 @@ test("T11 (R3) Cancelled tokens do not count towards the limit", () => {
 test("T12 (R7) Saved tokens are restored and numbering continues", () => {
   const c = clinic(2); const d = createClinic({ limit: 3, tokens: c.getTokens() }); equal(d.getTokens().length, 2, "Restored tokens"); equal(d.book(p(3)).token, 3, "Next token");
 });
+
+test("T13 (R8) A cancelled token can be deleted and leaves the list", () => {
+  const c = clinic(3); accepted(c.cancel(2)); accepted(c.deleteToken(2));
+  equal(c.getTokens().length, 2, "Number of tokens");
+  equal(statusOf(c, 2), "missing", "Status");
+});
+test("T14 (R8) A waiting token cannot be deleted", () => {
+  const c = clinic(2); refused(c.deleteToken(1));
+  equal(c.getTokens().length, 2, "Number of tokens");
+  equal(statusOf(c, 1), "waiting", "Status");
+});
+test("T15 (R8) Deleting the highest cancelled token frees that number again", () => {
+  const c = clinic(3); accepted(c.cancel(3)); accepted(c.deleteToken(3));
+  const r = c.book(p(4)); accepted(r);
+  equal(r.token, 3, "Token");
+});

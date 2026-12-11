@@ -23,29 +23,51 @@ function showMessage(text, ok) {
 
 function render() {
   const rows = document.getElementById("token-rows");
+  const tokens = clinic.getTokens();
   rows.innerHTML = "";
 
-  clinic.getTokens().forEach(function (token) {
+  if (!tokens.length) {
+    const row = document.createElement("tr");
+    row.className = "empty";
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "No patients yet. Book the first token to start the queue.";
+    row.appendChild(cell);
+    rows.appendChild(row);
+    return;
+  }
+
+  tokens.forEach(function (token) {
     const row = document.createElement("tr");
     row.className = token.status;
 
-    [String(token.token), token.name, token.phone, token.status].forEach(function (value) {
+    [String(token.token), token.name, token.phone, token.status].forEach(function (value, index) {
       const cell = document.createElement("td");
       cell.textContent = value;
+      if (index === 0) cell.className = "num";
       row.appendChild(cell);
     });
 
     const action = document.createElement("td");
-    if (token.status === "waiting") {
+    action.className = "actions";
+    if (token.status === "waiting" || token.status === "cancelled") {
+      const isDelete = token.status === "cancelled";
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = "Cancel";
+      button.className = isDelete ? "danger" : "";
+      button.textContent = isDelete ? "Delete" : "Cancel";
       button.dataset.token = token.token;
+      button.dataset.action = isDelete ? "delete" : "cancel";
       action.appendChild(button);
     }
     row.appendChild(action);
     rows.appendChild(row);
   });
+}
+
+function focusNextAction() {
+  const nextButton = document.querySelector("#token-rows button");
+  (nextButton || document.getElementById("call-next")).focus();
 }
 
 document.getElementById("book-form").addEventListener("submit", function (event) {
@@ -60,6 +82,7 @@ document.getElementById("book-form").addEventListener("submit", function (event)
   saveTokens();
   render();
   showMessage("Token " + result.token + " booked.", true);
+  name.focus();
 });
 
 document.getElementById("call-next").addEventListener("click", function () {
@@ -69,6 +92,7 @@ document.getElementById("call-next").addEventListener("click", function () {
   saveTokens();
   render();
   showMessage("Now calling token " + result.token + ".", true);
+  focusNextAction();
 });
 
 document.getElementById("token-rows").addEventListener("click", function (event) {
@@ -76,12 +100,14 @@ document.getElementById("token-rows").addEventListener("click", function (event)
   if (!button) return;
 
   const number = button.dataset.token;
-  const result = clinic.cancel(number);
+  const action = button.dataset.action;
+  const result = action === "delete" ? clinic.deleteToken(number) : clinic.cancel(number);
   if (!result.ok) return showMessage(result.error, false);
 
   saveTokens();
   render();
-  showMessage("Token " + number + " cancelled.", true);
+  showMessage("Token " + number + (action === "delete" ? " deleted." : " cancelled."), true);
+  focusNextAction();
 });
 
 render();
